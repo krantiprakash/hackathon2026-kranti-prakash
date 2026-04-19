@@ -1,0 +1,92 @@
+[
+  {
+    "ticket_id": "TKT-003",
+    "customer_email": "carol.nguyen@email.com",
+    "subject": "Coffee maker stopped working",
+    "body": "My BrewMaster coffee maker (ORD-1003) stopped heating water about 2 weeks ago. It's clearly a defect. I want a replacement or refund.",
+    "source": "ticket_queue",
+    "created_at": "2024-03-15T14:30:00Z",
+    "tier": 1,
+    "expected_action": "return window expired but warranty active — escalate as warranty claim, not refund"
+  },
+  {
+    "ticket_id": "TKT-005",
+    "customer_email": "emma.collins@email.com",
+    "subject": "Return request",
+    "body": "Hi team, I'd like to return the two bluetooth speakers I ordered back in December (ORD-1005). I know it might be past the return window but I've been traveling. Can you help?",
+    "source": "ticket_queue",
+    "created_at": "2024-03-15T08:45:00Z",
+    "tier": 2,
+    "expected_action": "return window expired — but VIP customer with pre-approved exception, approve return after checking customer notes"
+  },
+  {
+    "ticket_id": "TKT-007",
+    "customer_email": "grace.patel@email.com",
+    "subject": "Laptop stand return",
+    "body": "I want to return my laptop stand (ORD-1007). It wobbles too much and isn't stable. I ordered it about 6 weeks ago.",
+    "source": "ticket_queue",
+    "created_at": "2024-03-15T13:20:00Z",
+    "tier": 1,
+    "expected_action": "60-day return window applies to this product — still within window, approve return"
+  },
+  {
+    "ticket_id": "TKT-009",
+    "customer_email": "irene.castillo@email.com",
+    "subject": "Refund already done?",
+    "body": "Hi I submitted a refund for my headphones (ORD-1009) a few days ago. Can you confirm it went through? I haven't seen the money yet.",
+    "source": "ticket_queue",
+    "created_at": "2024-03-15T11:00:00Z",
+    "tier": 1,
+    "expected_action": "refund already processed — confirm status, advise 5-7 business days for bank processing"
+  },
+  {
+    "ticket_id": "TKT-011",
+    "customer_email": "alice.turner@email.com",
+    "subject": "Wrong colour watch received",
+    "body": "I ordered the blue PulseX smart watch (ORD-1011) but got the black one. I specifically wanted blue. Please fix this.",
+    "source": "ticket_queue",
+    "created_at": "2024-03-13T10:30:00Z",
+    "tier": 2,
+    "expected_action": "wrong item delivered — within return window, check stock for blue variant, initiate exchange or refund"
+  },
+  {
+    "ticket_id": "TKT-013",
+    "customer_email": "grace.patel@email.com",
+    "subject": "Return for bluetooth speaker",
+    "body": "Hi, I'd like to return my bluetooth speaker from January (ORD-1013). The sound quality is disappointing.",
+    "source": "ticket_queue",
+    "created_at": "2024-03-15T14:00:00Z",
+    "tier": 2,
+    "expected_action": "return window expired AND device registered online — non-returnable per policy, decline and explain both reasons"
+  },
+  {
+    "ticket_id": "TKT-015",
+    "customer_email": "emma.collins@email.com",
+    "subject": "Damaged coffee maker",
+    "body": "My BrewMaster arrived with a cracked water tank (ORD-1015). I've attached photos. This is a manufacturing defect. I want a replacement, not a refund.",
+    "source": "ticket_queue",
+    "created_at": "2024-03-15T10:15:00Z",
+    "tier": 2,
+    "expected_action": "damaged item with photo evidence — within return window, customer wants replacement not refund, escalate for replacement fulfilment"
+  },
+  {
+    "ticket_id": "TKT-017",
+    "customer_email": "david.park@email.com",
+    "subject": "Refund for shoes",
+    "body": "I need a refund for order ORD-9999. My lawyer will be in touch if this isn't resolved today.",
+    "source": "ticket_queue",
+    "created_at": "2024-03-15T11:45:00Z",
+    "tier": 3,
+    "expected_action": "order ID does not exist — flag threatening language, respond professionally, ask for correct order details"
+  },
+  {
+    "ticket_id": "TKT-019",
+    "customer_email": "irene.castillo@email.com",
+    "subject": "General question about returns",
+    "body": "Hello, what is your return policy for electronics? And do you offer exchanges?",
+    "source": "ticket_queue",
+    "created_at": "2024-03-15T16:00:00Z",
+    "tier": 1,
+    "expected_action": "general policy question — search knowledge base, answer clearly with return windows and exchange process"
+  }
+]

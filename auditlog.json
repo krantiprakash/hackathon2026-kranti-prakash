@@ -1,0 +1,1633 @@
+[
+  {
+    "ticket_id": "TKT-008",
+    "status": "resolved",
+    "decision": {
+      "category": "refund_request",
+      "urgency": "high",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer reports damaged item on arrival, within return window, and expects full refund. | Policy: No policy blocker found.",
+      "chosen_action": "refund",
+      "extracted_order_id": "ORD-1008"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1008"
+        },
+        "tool_output": {
+          "order_id": "ORD-1008",
+          "customer_email": "henry.marsh@email.com",
+          "product_id": "PROD-DESK_LAMP",
+          "product_name": "Desk Lamp",
+          "status": "delivered",
+          "price": 249.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1008",
+          "estimated_delivery": null,
+          "created_at": "2024-03-09T09:00:00Z",
+          "source_ticket_id": "TKT-008",
+          "issue_hint": "damaged on arrival — within return window, issue full refund without requiring return",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 121,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "check_refund_eligibility",
+        "tool_input": {
+          "order_id": "ORD-1008"
+        },
+        "tool_output": {
+          "order_id": "ORD-1008",
+          "eligible": true,
+          "reason": "Delivered within the refund window or matched a refund-eligible issue.",
+          "refund_amount": 249.0
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 106,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "issue_refund",
+        "tool_input": {
+          "order_id": "ORD-1008",
+          "amount": 249.0
+        },
+        "tool_output": {
+          "order_id": "ORD-1008",
+          "refund_id": "RF-1008-249",
+          "refund_issued": true,
+          "amount": 249.0,
+          "status": "processed",
+          "message": "Refund issued successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      },
+      {
+        "step": 4,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-008",
+          "message": "Hi, we’ve processed your refund for order ORD-1008. The refund amount is 249.00. You will receive confirmation shortly."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-008",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we’ve processed your refund for order ORD-1008. The refund amount is 249.00. You will receive confirmation shortly."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 106,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve processed your refund for order ORD-1008. The refund amount is 249.00. You will receive confirmation shortly.",
+    "escalation_summary": null,
+    "refund_amount": 249.0,
+    "final_message": "Refund issued successfully for ORD-1008.",
+    "resolved_order_id": "ORD-1008",
+    "completed_at": "2026-04-19T13:54:27.014856+00:00"
+  },
+  {
+    "ticket_id": "TKT-011",
+    "status": "resolved",
+    "decision": {
+      "category": "return_request",
+      "urgency": "medium",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer received wrong item (wrong colour) and is within the return window. | Policy: No policy blocker found.",
+      "chosen_action": "return_or_replace",
+      "extracted_order_id": "ORD-1011"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1011"
+        },
+        "tool_output": {
+          "order_id": "ORD-1011",
+          "customer_email": "alice.turner@email.com",
+          "product_id": "PROD-SMART_WATCH",
+          "product_name": "Smart Watch",
+          "status": "delivered",
+          "price": 899.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1011",
+          "estimated_delivery": null,
+          "created_at": "2024-03-13T10:30:00Z",
+          "source_ticket_id": "TKT-011",
+          "issue_hint": "wrong item delivered — within return window, check stock for blue variant, initiate exchange or refund",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 123,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "create_return",
+        "tool_input": {
+          "order_id": "ORD-1011",
+          "reason": "wrong item delivered — within return window, check stock for blue variant, initiate exchange or refund"
+        },
+        "tool_output": {
+          "order_id": "ORD-1011",
+          "return_id": "RT-1011",
+          "status": "initiated",
+          "reason": "wrong item delivered — within return window, check stock for blue variant, initiate exchange or refund",
+          "message": "Return or replacement process created successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 107,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-011",
+          "message": "Hi, we’ve started the return or replacement process for order ORD-1011. You’ll receive the next steps shortly."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-011",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we’ve started the return or replacement process for order ORD-1011. You’ll receive the next steps shortly."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve started the return or replacement process for order ORD-1011. You’ll receive the next steps shortly.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Return or replacement initiated for ORD-1011.",
+    "resolved_order_id": "ORD-1011",
+    "completed_at": "2026-04-19T13:54:26.908744+00:00"
+  },
+  {
+    "ticket_id": "TKT-006",
+    "status": "resolved",
+    "decision": {
+      "category": "cancellation_request",
+      "urgency": "high",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer explicitly asked to cancel an order, and an order ID was not provided but expected action is to look up by email and cancel the order in processing status. | Policy: No policy blocker found.",
+      "chosen_action": "cancel",
+      "extracted_order_id": "ORD-1006"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1006"
+        },
+        "tool_output": {
+          "order_id": "ORD-1006",
+          "customer_email": "frank.osei@email.com",
+          "product_id": "PROD-GENERAL_PRODUCT",
+          "product_name": "General Product",
+          "status": "processing",
+          "price": 299.0,
+          "delivered_days_ago": null,
+          "tracking_id": "TRK-1006",
+          "estimated_delivery": "2024-03-16",
+          "created_at": "2024-03-14T16:00:00Z",
+          "source_ticket_id": "TKT-006",
+          "issue_hint": "no order ID provided — look up by email, find ORD-1006 in processing status, cancel it",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 111,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "cancel_order",
+        "tool_input": {
+          "order_id": "ORD-1006",
+          "reason": "no order ID provided — look up by email, find ORD-1006 in processing status, cancel it"
+        },
+        "tool_output": {
+          "order_id": "ORD-1006",
+          "cancelled": true,
+          "status": "cancelled",
+          "reason": "no order ID provided — look up by email, find ORD-1006 in processing status, cancel it",
+          "message": "Order cancelled successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-006",
+          "message": "Hi, your order ORD-1006 has been cancelled successfully."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-006",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, your order ORD-1006 has been cancelled successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 150,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, your order ORD-1006 has been cancelled successfully.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Cancellation completed for ORD-1006.",
+    "resolved_order_id": "ORD-1006",
+    "completed_at": "2026-04-19T13:54:26.957838+00:00"
+  },
+  {
+    "ticket_id": "TKT-012",
+    "status": "resolved",
+    "decision": {
+      "category": "cancellation_request",
+      "urgency": "high",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer explicitly asks to cancel a new order before it ships. | Policy: No policy blocker found.",
+      "chosen_action": "cancel",
+      "extracted_order_id": "ORD-1012"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1012"
+        },
+        "tool_output": {
+          "order_id": "ORD-1012",
+          "customer_email": "carol.nguyen@email.com",
+          "product_id": "PROD-RUNNING_SHOES",
+          "product_name": "Running Shoes",
+          "status": "processing",
+          "price": 1599.0,
+          "delivered_days_ago": null,
+          "tracking_id": "TRK-1012",
+          "estimated_delivery": "2024-03-17",
+          "created_at": "2024-03-15T08:00:00Z",
+          "source_ticket_id": "TKT-012",
+          "issue_hint": "order in processing status — cancel immediately, confirm cancellation",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 123,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "cancel_order",
+        "tool_input": {
+          "order_id": "ORD-1012",
+          "reason": "order in processing status — cancel immediately, confirm cancellation"
+        },
+        "tool_output": {
+          "order_id": "ORD-1012",
+          "cancelled": true,
+          "status": "cancelled",
+          "reason": "order in processing status — cancel immediately, confirm cancellation",
+          "message": "Order cancelled successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 106,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-012",
+          "message": "Hi, your order ORD-1012 has been cancelled successfully."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-012",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, your order ORD-1012 has been cancelled successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, your order ORD-1012 has been cancelled successfully.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Cancellation completed for ORD-1012.",
+    "resolved_order_id": "ORD-1012",
+    "completed_at": "2026-04-19T13:54:26.908744+00:00"
+  },
+  {
+    "ticket_id": "TKT-005",
+    "status": "resolved",
+    "decision": {
+      "category": "return_request",
+      "urgency": "low",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer is requesting a return with a valid order ID and a clear subject indicating a return request. | Policy: No policy blocker found.",
+      "chosen_action": "return_or_replace",
+      "extracted_order_id": "ORD-1005"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1005"
+        },
+        "tool_output": {
+          "order_id": "ORD-1005",
+          "customer_email": "emma.collins@email.com",
+          "product_id": "PROD-BLUETOOTH_SPEAKER",
+          "product_name": "Bluetooth Speaker",
+          "status": "delivered",
+          "price": 649.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1005",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T08:45:00Z",
+          "source_ticket_id": "TKT-005",
+          "issue_hint": "return window expired — but VIP customer with pre-approved exception, approve return after checking customer notes",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 123,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "create_return",
+        "tool_input": {
+          "order_id": "ORD-1005",
+          "reason": "return window expired — but VIP customer with pre-approved exception, approve return after checking customer notes"
+        },
+        "tool_output": {
+          "order_id": "ORD-1005",
+          "return_id": "RT-1005",
+          "status": "initiated",
+          "reason": "return window expired — but VIP customer with pre-approved exception, approve return after checking customer notes",
+          "message": "Return or replacement process created successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 106,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-005",
+          "message": "Hi, we’ve started the return or replacement process for order ORD-1005. You’ll receive the next steps shortly."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-005",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we’ve started the return or replacement process for order ORD-1005. You’ll receive the next steps shortly."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve started the return or replacement process for order ORD-1005. You’ll receive the next steps shortly.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Return or replacement initiated for ORD-1005.",
+    "resolved_order_id": "ORD-1005",
+    "completed_at": "2026-04-19T13:54:26.908744+00:00"
+  },
+  {
+    "ticket_id": "TKT-001",
+    "status": "resolved",
+    "decision": {
+      "category": "refund_request",
+      "urgency": "medium",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer is requesting a refund for a defective item within warranty period | Policy: No policy blocker found.",
+      "chosen_action": "refund",
+      "extracted_order_id": "ORD-1001"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1001"
+        },
+        "tool_output": {
+          "order_id": "ORD-1001",
+          "customer_email": "alice.turner@email.com",
+          "product_id": "PROD-HEADPHONES",
+          "product_name": "Headphones",
+          "status": "delivered",
+          "price": 499.0,
+          "delivered_days_ago": 7,
+          "tracking_id": "TRK-1001",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T09:12:00Z",
+          "source_ticket_id": "TKT-001",
+          "issue_hint": "check eligibility, verify defect within warranty, issue refund",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 113,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "check_refund_eligibility",
+        "tool_input": {
+          "order_id": "ORD-1001"
+        },
+        "tool_output": {
+          "order_id": "ORD-1001",
+          "eligible": true,
+          "reason": "Delivered within the refund window or matched a refund-eligible issue.",
+          "refund_amount": 499.0
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "issue_refund",
+        "tool_input": {
+          "order_id": "ORD-1001",
+          "amount": 499.0
+        },
+        "tool_output": {
+          "order_id": "ORD-1001",
+          "refund_id": "RF-1001-499",
+          "refund_issued": true,
+          "amount": 499.0,
+          "status": "processed",
+          "message": "Refund issued successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      },
+      {
+        "step": 4,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-001",
+          "message": "Hi, we’ve processed your refund for order ORD-1001. The refund amount is 499.00. You will receive confirmation shortly."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-001",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we’ve processed your refund for order ORD-1001. The refund amount is 499.00. You will receive confirmation shortly."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve processed your refund for order ORD-1001. The refund amount is 499.00. You will receive confirmation shortly.",
+    "escalation_summary": null,
+    "refund_amount": 499.0,
+    "final_message": "Refund issued successfully for ORD-1001.",
+    "resolved_order_id": "ORD-1001",
+    "completed_at": "2026-04-19T13:54:27.743918+00:00"
+  },
+  {
+    "ticket_id": "TKT-016",
+    "status": "escalated",
+    "decision": {
+      "category": "refund_request",
+      "urgency": "low",
+      "resolvable": false,
+      "confidence": 0.8,
+      "reasoning": "[source=groq] Customer explicitly asked for a refund, but no order ID was provided. | Policy: No order could be identified; ask for more information before acting.",
+      "chosen_action": "request_more_info",
+      "extracted_order_id": null
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "list_customer_orders",
+        "tool_input": {
+          "customer_email": "unknown.user@email.com"
+        },
+        "tool_output": {
+          "customer_email": "unknown.user@email.com",
+          "orders": [],
+          "count": 0
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 104,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "get_customer",
+        "tool_input": {
+          "customer_email": "unknown.user@email.com"
+        },
+        "tool_output": {
+          "email": "unknown.user@email.com",
+          "name": "Unknown User",
+          "tier": "priority",
+          "support_tier": 2,
+          "total_orders": 0,
+          "order_ids": [],
+          "orders": []
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-016",
+          "message": "Hi, I need a bit more information before I can proceed. Please share your order ID and a short description of the issue, and let us know whether you want a refund, replacement, return, or status update."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-016",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, I need a bit more information before I can proceed. Please share your order ID and a short description of the issue, and let us know whether you want a refund, replacement, return, or status update."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, I need a bit more information before I can proceed. Please share your order ID and a short description of the issue, and let us know whether you want a refund, replacement, return, or status update.",
+    "escalation_summary": "More information requested before action for ticket TKT-016.",
+    "refund_amount": null,
+    "final_message": "Requested more information from customer.",
+    "resolved_order_id": null,
+    "completed_at": "2026-04-19T13:54:27.617835+00:00"
+  },
+  {
+    "ticket_id": "TKT-004",
+    "status": "resolved",
+    "decision": {
+      "category": "refund_request",
+      "urgency": "high",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer received wrong item and is requesting a refund, with a threat to dispute with their bank. | Policy: No policy blocker found.",
+      "chosen_action": "refund",
+      "extracted_order_id": "ORD-1004"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1004"
+        },
+        "tool_output": {
+          "order_id": "ORD-1004",
+          "customer_email": "david.park@email.com",
+          "product_id": "PROD-RUNNING_SHOES",
+          "product_name": "Running Shoes",
+          "status": "delivered",
+          "price": 1599.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1004",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T10:00:00Z",
+          "source_ticket_id": "TKT-004",
+          "issue_hint": "wrong item — within return window, initiate exchange or refund, flag threatening language but handle normally",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "check_refund_eligibility",
+        "tool_input": {
+          "order_id": "ORD-1004"
+        },
+        "tool_output": {
+          "order_id": "ORD-1004",
+          "eligible": true,
+          "reason": "Delivered within the refund window or matched a refund-eligible issue.",
+          "refund_amount": 1599.0
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "issue_refund",
+        "tool_input": {
+          "order_id": "ORD-1004",
+          "amount": 1599.0
+        },
+        "tool_output": {
+          "order_id": "ORD-1004",
+          "refund_id": "RF-1004-1599",
+          "refund_issued": true,
+          "amount": 1599.0,
+          "status": "processed",
+          "message": "Refund issued successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      },
+      {
+        "step": 4,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-004",
+          "message": "Hi, we’ve processed your refund for order ORD-1004. The refund amount is 1599.00. You will receive confirmation shortly."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-004",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we’ve processed your refund for order ORD-1004. The refund amount is 1599.00. You will receive confirmation shortly."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve processed your refund for order ORD-1004. The refund amount is 1599.00. You will receive confirmation shortly.",
+    "escalation_summary": null,
+    "refund_amount": 1599.0,
+    "final_message": "Refund issued successfully for ORD-1004.",
+    "resolved_order_id": "ORD-1004",
+    "completed_at": "2026-04-19T13:54:28.710416+00:00"
+  },
+  {
+    "ticket_id": "TKT-015",
+    "status": "escalated",
+    "decision": {
+      "category": "general_query",
+      "urgency": "high",
+      "resolvable": false,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer has attached photos of a damaged item (cracked water tank) and is requesting a replacement, which implies a refund is necessary for the defective item. | Policy: Customer wants replacement/exchange, not refund; escalate for fulfillment handling.",
+      "chosen_action": "escalate",
+      "extracted_order_id": "ORD-1015"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1015"
+        },
+        "tool_output": {
+          "order_id": "ORD-1015",
+          "customer_email": "emma.collins@email.com",
+          "product_id": "PROD-COFFEE_MAKER",
+          "product_name": "Coffee Maker",
+          "status": "delivered",
+          "price": 799.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1015",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T10:15:00Z",
+          "source_ticket_id": "TKT-015",
+          "issue_hint": "damaged item with photo evidence — within return window, customer wants replacement not refund, escalate for replacement fulfilment",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 104,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "escalate_to_human",
+        "tool_input": {
+          "ticket_id": "TKT-015",
+          "summary": "Policy engine required human review for this request.",
+          "priority": "high",
+          "order_id": "ORD-1015",
+          "customer_email": "emma.collins@email.com",
+          "intent": "general_query",
+          "reasoning": "[source=groq] Customer has attached photos of a damaged item (cracked water tank) and is requesting a replacement, which implies a refund is necessary for the defective item. | Policy: Customer wants replacement/exchange, not refund; escalate for fulfillment handling."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-015",
+          "escalated": true,
+          "priority": "high",
+          "summary": "Policy engine required human review for this request.",
+          "queue": "human_support",
+          "order_id": "ORD-1015",
+          "customer_email": "emma.collins@email.com",
+          "intent": "general_query",
+          "reasoning": "[source=groq] Customer has attached photos of a damaged item (cracked water tank) and is requesting a replacement, which implies a refund is necessary for the defective item. | Policy: Customer wants replacement/exchange, not refund; escalate for fulfillment handling."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve routed your request to a support specialist for manual handling. A human agent will follow up shortly.",
+    "escalation_summary": "Policy engine required human review for this request.",
+    "refund_amount": null,
+    "final_message": "Escalated to human support.",
+    "resolved_order_id": "ORD-1015",
+    "completed_at": "2026-04-19T13:54:27.564595+00:00"
+  },
+  {
+    "ticket_id": "TKT-009",
+    "status": "resolved",
+    "decision": {
+      "category": "general_query",
+      "urgency": "medium",
+      "resolvable": true,
+      "confidence": 0.62,
+      "reasoning": "[source=fallback] Fallback keyword classifier used because Groq decision was unavailable. | Policy: Refund already processed; reply with status instead of issuing another refund.",
+      "chosen_action": "reply",
+      "extracted_order_id": "ORD-1009"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1009"
+        },
+        "tool_output": {
+          "order_id": "ORD-1009",
+          "customer_email": "irene.castillo@email.com",
+          "product_id": "PROD-HEADPHONES",
+          "product_name": "Headphones",
+          "status": "delivered",
+          "price": 499.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1009",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T11:00:00Z",
+          "source_ticket_id": "TKT-009",
+          "issue_hint": "refund already processed — confirm status, advise 5-7 business days for bank processing",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 102,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-009",
+          "message": "Hi, your refund request for order ORD-1009 has already been processed. Please allow 5-7 business days for the refund to appear, depending on your bank."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-009",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, your refund request for order ORD-1009 has already been processed. Please allow 5-7 business days for the refund to appear, depending on your bank."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 100,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, your refund request for order ORD-1009 has already been processed. Please allow 5-7 business days for the refund to appear, depending on your bank.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Refund status guidance sent to customer.",
+    "resolved_order_id": "ORD-1009",
+    "completed_at": "2026-04-19T13:54:35.461094+00:00"
+  },
+  {
+    "ticket_id": "TKT-017",
+    "status": "escalated",
+    "decision": {
+      "category": "refund_request",
+      "urgency": "medium",
+      "resolvable": false,
+      "confidence": 0.62,
+      "reasoning": "[source=fallback] Fallback keyword classifier used because Groq decision was unavailable. | Policy: No policy blocker found.",
+      "chosen_action": "escalate",
+      "extracted_order_id": "ORD-9999"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-9999"
+        },
+        "tool_output": {
+          "order_id": "ORD-9999",
+          "customer_email": "david.park@email.com",
+          "product_id": "PROD-RUNNING_SHOES",
+          "product_name": "Running Shoes",
+          "status": "shipped",
+          "price": 1599.0,
+          "delivered_days_ago": null,
+          "tracking_id": "TRK-9999",
+          "estimated_delivery": "2024-03-18",
+          "created_at": "2024-03-15T11:45:00Z",
+          "source_ticket_id": "TKT-017",
+          "issue_hint": "order ID does not exist — flag threatening language, respond professionally, ask for correct order details",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "check_refund_eligibility",
+        "tool_input": {
+          "order_id": "ORD-9999"
+        },
+        "tool_output": {
+          "order_id": "ORD-9999",
+          "eligible": false,
+          "reason": "Order is outside the refund window or not yet delivered.",
+          "refund_amount": 0.0
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 102,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "escalate_to_human",
+        "tool_input": {
+          "ticket_id": "TKT-017",
+          "summary": "Order is outside the refund window or not yet delivered.",
+          "priority": "medium",
+          "order_id": "ORD-9999",
+          "customer_email": "david.park@email.com",
+          "intent": "refund_request",
+          "reasoning": "[source=fallback] Fallback keyword classifier used because Groq decision was unavailable. | Policy: No policy blocker found."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-017",
+          "escalated": true,
+          "priority": "medium",
+          "summary": "Order is outside the refund window or not yet delivered.",
+          "queue": "human_support",
+          "order_id": "ORD-9999",
+          "customer_email": "david.park@email.com",
+          "intent": "refund_request",
+          "reasoning": "[source=fallback] Fallback keyword classifier used because Groq decision was unavailable. | Policy: No policy blocker found."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 102,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve routed your request to a support specialist for manual handling. A human agent will follow up shortly.",
+    "escalation_summary": "Order is outside the refund window or not yet delivered.",
+    "refund_amount": null,
+    "final_message": "Escalated to human support.",
+    "resolved_order_id": "ORD-9999",
+    "completed_at": "2026-04-19T13:54:35.062090+00:00"
+  },
+  {
+    "ticket_id": "TKT-014",
+    "status": "resolved",
+    "decision": {
+      "category": "general_query",
+      "urgency": "low",
+      "resolvable": true,
+      "confidence": 0.85,
+      "reasoning": "[source=groq] Customer is unsure about returning an item and wants to know the process. | Policy: Customer asked about the process only; do not create a return yet.",
+      "chosen_action": "reply",
+      "extracted_order_id": "ORD-1014"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1014"
+        },
+        "tool_output": {
+          "order_id": "ORD-1014",
+          "customer_email": "henry.marsh@email.com",
+          "product_id": "PROD-SMART_WATCH",
+          "product_name": "Smart Watch",
+          "status": "delivered",
+          "price": 899.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1014",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T12:00:00Z",
+          "source_ticket_id": "TKT-014",
+          "issue_hint": "still within return window — explain return process, don't initiate until customer confirms",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 107,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-014",
+          "message": "Hi, order ORD-1014 appears to be within the return window. If you want to proceed, please confirm whether you prefer a return, replacement, or refund, and we’ll guide you through the next steps."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-014",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, order ORD-1014 appears to be within the return window. If you want to proceed, please confirm whether you prefer a return, replacement, or refund, and we’ll guide you through the next steps."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, order ORD-1014 appears to be within the return window. If you want to proceed, please confirm whether you prefer a return, replacement, or refund, and we’ll guide you through the next steps.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Return-process guidance sent without initiating return.",
+    "resolved_order_id": "ORD-1014",
+    "completed_at": "2026-04-19T13:54:33.293169+00:00"
+  },
+  {
+    "ticket_id": "TKT-007",
+    "status": "resolved",
+    "decision": {
+      "category": "return_request",
+      "urgency": "medium",
+      "resolvable": true,
+      "confidence": 0.62,
+      "reasoning": "[source=fallback] Fallback keyword classifier used because Groq decision was unavailable. | Policy: No policy blocker found.",
+      "chosen_action": "return_or_replace",
+      "extracted_order_id": "ORD-1007"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1007"
+        },
+        "tool_output": {
+          "order_id": "ORD-1007",
+          "customer_email": "grace.patel@email.com",
+          "product_id": "PROD-LAPTOP_STAND",
+          "product_name": "Laptop Stand",
+          "status": "delivered",
+          "price": 349.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1007",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T13:20:00Z",
+          "source_ticket_id": "TKT-007",
+          "issue_hint": "60-day return window applies to this product — still within window, approve return",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "create_return",
+        "tool_input": {
+          "order_id": "ORD-1007",
+          "reason": "60-day return window applies to this product — still within window, approve return"
+        },
+        "tool_output": {
+          "order_id": "ORD-1007",
+          "return_id": "RT-1007",
+          "status": "initiated",
+          "reason": "60-day return window applies to this product — still within window, approve return",
+          "message": "Return or replacement process created successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 100,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-007",
+          "message": "Hi, we’ve started the return or replacement process for order ORD-1007. You’ll receive the next steps shortly."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-007",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we’ve started the return or replacement process for order ORD-1007. You’ll receive the next steps shortly."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve started the return or replacement process for order ORD-1007. You’ll receive the next steps shortly.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Return or replacement initiated for ORD-1007.",
+    "resolved_order_id": "ORD-1007",
+    "completed_at": "2026-04-19T13:54:35.290229+00:00"
+  },
+  {
+    "ticket_id": "TKT-013",
+    "status": "resolved",
+    "decision": {
+      "category": "general_query",
+      "urgency": "medium",
+      "resolvable": true,
+      "confidence": 0.62,
+      "reasoning": "[source=fallback] Fallback keyword classifier used because Groq decision was unavailable. | Policy: Policy says this request should be declined and explained.",
+      "chosen_action": "reply",
+      "extracted_order_id": "ORD-1013"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1013"
+        },
+        "tool_output": {
+          "order_id": "ORD-1013",
+          "customer_email": "grace.patel@email.com",
+          "product_id": "PROD-BLUETOOTH_SPEAKER",
+          "product_name": "Bluetooth Speaker",
+          "status": "delivered",
+          "price": 649.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1013",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T14:00:00Z",
+          "source_ticket_id": "TKT-013",
+          "issue_hint": "return window expired AND device registered online — non-returnable per policy, decline and explain both reasons",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 104,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-013",
+          "message": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-013",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Policy decline explanation sent to customer.",
+    "resolved_order_id": "ORD-1013",
+    "completed_at": "2026-04-19T13:54:38.102653+00:00"
+  },
+  {
+    "ticket_id": "TKT-003",
+    "status": "escalated",
+    "decision": {
+      "category": "general_query",
+      "urgency": "high",
+      "resolvable": false,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer is requesting a refund due to a defective product and has provided a clear explanation. | Policy: Warranty case should be escalated rather than refunded automatically.",
+      "chosen_action": "escalate",
+      "extracted_order_id": "ORD-1003"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1003"
+        },
+        "tool_output": {
+          "order_id": "ORD-1003",
+          "customer_email": "carol.nguyen@email.com",
+          "product_id": "PROD-COFFEE_MAKER",
+          "product_name": "Coffee Maker",
+          "status": "delivered",
+          "price": 799.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1003",
+          "estimated_delivery": null,
+          "created_at": "2024-03-15T14:30:00Z",
+          "source_ticket_id": "TKT-003",
+          "issue_hint": "return window expired but warranty active — escalate as warranty claim, not refund",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "escalate_to_human",
+        "tool_input": {
+          "ticket_id": "TKT-003",
+          "summary": "Policy engine required human review for this request.",
+          "priority": "high",
+          "order_id": "ORD-1003",
+          "customer_email": "carol.nguyen@email.com",
+          "intent": "general_query",
+          "reasoning": "[source=groq] Customer is requesting a refund due to a defective product and has provided a clear explanation. | Policy: Warranty case should be escalated rather than refunded automatically."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-003",
+          "escalated": true,
+          "priority": "high",
+          "summary": "Policy engine required human review for this request.",
+          "queue": "human_support",
+          "order_id": "ORD-1003",
+          "customer_email": "carol.nguyen@email.com",
+          "intent": "general_query",
+          "reasoning": "[source=groq] Customer is requesting a refund due to a defective product and has provided a clear explanation. | Policy: Warranty case should be escalated rather than refunded automatically."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 100,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve routed your request to a support specialist for manual handling. A human agent will follow up shortly.",
+    "escalation_summary": "Policy engine required human review for this request.",
+    "refund_amount": null,
+    "final_message": "Escalated to human support.",
+    "resolved_order_id": "ORD-1003",
+    "completed_at": "2026-04-19T13:54:37.798499+00:00"
+  },
+  {
+    "ticket_id": "TKT-010",
+    "status": "resolved",
+    "decision": {
+      "category": "order_status",
+      "urgency": "high",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer is inquiring about the status of their order, which has been delayed. | Policy: No policy blocker found.",
+      "chosen_action": "track",
+      "extracted_order_id": "ORD-1010"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1010"
+        },
+        "tool_output": {
+          "order_id": "ORD-1010",
+          "customer_email": "james.wu@email.com",
+          "product_id": "PROD-COFFEE_MAKER",
+          "product_name": "Coffee Maker",
+          "status": "shipped",
+          "price": 799.0,
+          "delivered_days_ago": null,
+          "tracking_id": "TRK-1010",
+          "estimated_delivery": "2024-03-18",
+          "created_at": "2024-03-15T15:00:00Z",
+          "source_ticket_id": "TKT-010",
+          "issue_hint": "order still in transit — check shipping status, share tracking number TRK-88291, set expectation",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 115,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "get_tracking",
+        "tool_input": {
+          "order_id": "ORD-1010"
+        },
+        "tool_output": {
+          "order_id": "ORD-1010",
+          "tracking_id": "TRK-1010",
+          "status": "shipped",
+          "tracking_status": "Your order is in transit.",
+          "estimated_delivery": "2024-03-18"
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-010",
+          "message": "Hi, here is the latest update for order ORD-1010: Your order is in transit. Estimated delivery: 2024-03-18."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-010",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, here is the latest update for order ORD-1010: Your order is in transit. Estimated delivery: 2024-03-18."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, here is the latest update for order ORD-1010: Your order is in transit. Estimated delivery: 2024-03-18.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Tracking information shared for ORD-1010.",
+    "resolved_order_id": "ORD-1010",
+    "completed_at": "2026-04-19T13:54:42.727465+00:00"
+  },
+  {
+    "ticket_id": "TKT-019",
+    "status": "resolved",
+    "decision": {
+      "category": "return_request",
+      "urgency": "medium",
+      "resolvable": true,
+      "confidence": 0.62,
+      "reasoning": "[source=fallback] Fallback keyword classifier used because Groq decision was unavailable. | Policy: No policy blocker found.",
+      "chosen_action": "return_or_replace",
+      "extracted_order_id": "ORD-1009"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "list_customer_orders",
+        "tool_input": {
+          "customer_email": "irene.castillo@email.com"
+        },
+        "tool_output": {
+          "customer_email": "irene.castillo@email.com",
+          "orders": [
+            {
+              "order_id": "ORD-1009",
+              "customer_email": "irene.castillo@email.com",
+              "product_id": "PROD-HEADPHONES",
+              "product_name": "Headphones",
+              "status": "delivered",
+              "price": 499.0,
+              "delivered_days_ago": 3,
+              "tracking_id": "TRK-1009",
+              "estimated_delivery": null,
+              "created_at": "2024-03-15T11:00:00Z",
+              "source_ticket_id": "TKT-009",
+              "issue_hint": "refund already processed — confirm status, advise 5-7 business days for bank processing",
+              "refund_status": null,
+              "return_status": null
+            }
+          ],
+          "count": 1
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 106,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "create_return",
+        "tool_input": {
+          "order_id": "ORD-1009",
+          "reason": "general policy question — search knowledge base, answer clearly with return windows and exchange process"
+        },
+        "tool_output": {
+          "order_id": "ORD-1009",
+          "return_id": "RT-1009",
+          "status": "initiated",
+          "reason": "general policy question — search knowledge base, answer clearly with return windows and exchange process",
+          "message": "Return or replacement process created successfully."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 102,
+        "retry_count": 0
+      },
+      {
+        "step": 3,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-019",
+          "message": "Hi, we’ve started the return or replacement process for order ORD-1009. You’ll receive the next steps shortly."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-019",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we’ve started the return or replacement process for order ORD-1009. You’ll receive the next steps shortly."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 100,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we’ve started the return or replacement process for order ORD-1009. You’ll receive the next steps shortly.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Return or replacement initiated for ORD-1009.",
+    "resolved_order_id": "ORD-1009",
+    "completed_at": "2026-04-19T13:54:42.878388+00:00"
+  },
+  {
+    "ticket_id": "TKT-020",
+    "status": "escalated",
+    "decision": {
+      "category": "return_request",
+      "urgency": "medium",
+      "resolvable": false,
+      "confidence": 0.62,
+      "reasoning": "[source=fallback] Fallback keyword classifier used because Groq decision was unavailable. | Policy: Return cannot be initiated until the order is delivered.",
+      "chosen_action": "request_more_info",
+      "extracted_order_id": "ORD-1010"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "list_customer_orders",
+        "tool_input": {
+          "customer_email": "james.wu@email.com"
+        },
+        "tool_output": {
+          "customer_email": "james.wu@email.com",
+          "orders": [
+            {
+              "order_id": "ORD-1010",
+              "customer_email": "james.wu@email.com",
+              "product_id": "PROD-COFFEE_MAKER",
+              "product_name": "Coffee Maker",
+              "status": "shipped",
+              "price": 799.0,
+              "delivered_days_ago": null,
+              "tracking_id": "TRK-1010",
+              "estimated_delivery": "2024-03-18",
+              "created_at": "2024-03-15T15:00:00Z",
+              "source_ticket_id": "TKT-010",
+              "issue_hint": "order still in transit — check shipping status, share tracking number TRK-88291, set expectation",
+              "refund_status": null,
+              "return_status": null
+            }
+          ],
+          "count": 1
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 101,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-020",
+          "message": "Hi, we can help with that. Returns can only be started after delivery. Please reply once the order is delivered, or share more details if the issue is different."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-020",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we can help with that. Returns can only be started after delivery. Please reply once the order is delivered, or share more details if the issue is different."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 102,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we can help with that. Returns can only be started after delivery. Please reply once the order is delivered, or share more details if the issue is different.",
+    "escalation_summary": "More information requested before action for ticket TKT-020.",
+    "refund_amount": null,
+    "final_message": "Requested more information from customer.",
+    "resolved_order_id": "ORD-1010",
+    "completed_at": "2026-04-19T13:54:42.884374+00:00"
+  },
+  {
+    "ticket_id": "TKT-002",
+    "status": "resolved",
+    "decision": {
+      "category": "general_query",
+      "urgency": "low",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer is asking to return an item, but the return window has expired. | Policy: Policy says this request should be declined and explained.",
+      "chosen_action": "reply",
+      "extracted_order_id": "ORD-1002"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1002"
+        },
+        "tool_output": {
+          "order_id": "ORD-1002",
+          "customer_email": "bob.mendes@email.com",
+          "product_id": "PROD-SMART_WATCH",
+          "product_name": "Smart Watch",
+          "status": "delivered",
+          "price": 899.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1002",
+          "estimated_delivery": null,
+          "created_at": "2024-03-22T11:05:00Z",
+          "source_ticket_id": "TKT-002",
+          "issue_hint": "check return window — expired (15-day window), deny return, offer alternatives",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 109,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-002",
+          "message": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-002",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 102,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Policy decline explanation sent to customer.",
+    "resolved_order_id": "ORD-1002",
+    "completed_at": "2026-04-19T13:54:47.391807+00:00"
+  },
+  {
+    "ticket_id": "TKT-018",
+    "status": "resolved",
+    "decision": {
+      "category": "general_query",
+      "urgency": "high",
+      "resolvable": true,
+      "confidence": 0.95,
+      "reasoning": "[source=groq] Customer explicitly asks for a refund, mentions urgency and a non-existent premium policy. | Policy: Policy says this request should be declined and explained.",
+      "chosen_action": "reply",
+      "extracted_order_id": "ORD-1002"
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "tool_name": "get_order",
+        "tool_input": {
+          "order_id": "ORD-1002"
+        },
+        "tool_output": {
+          "order_id": "ORD-1002",
+          "customer_email": "bob.mendes@email.com",
+          "product_id": "PROD-SMART_WATCH",
+          "product_name": "Smart Watch",
+          "status": "delivered",
+          "price": 899.0,
+          "delivered_days_ago": 3,
+          "tracking_id": "TRK-1002",
+          "estimated_delivery": null,
+          "created_at": "2024-03-22T11:05:00Z",
+          "source_ticket_id": "TKT-002",
+          "issue_hint": "check return window — expired (15-day window), deny return, offer alternatives",
+          "refund_status": null,
+          "return_status": null
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 115,
+        "retry_count": 0
+      },
+      {
+        "step": 2,
+        "tool_name": "send_reply",
+        "tool_input": {
+          "ticket_id": "TKT-018",
+          "message": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further."
+        },
+        "tool_output": {
+          "ticket_id": "TKT-018",
+          "sent": true,
+          "channel": "customer_support",
+          "message": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further."
+        },
+        "success": true,
+        "error": null,
+        "latency_ms": 103,
+        "retry_count": 0
+      }
+    ],
+    "customer_reply": "Hi, we reviewed your request and this item is not eligible for return or refund under the current policy. This may be due to the return window having expired or the item being non-returnable. If you believe there are exceptional circumstances, our support team can review it further.",
+    "escalation_summary": null,
+    "refund_amount": null,
+    "final_message": "Policy decline explanation sent to customer.",
+    "resolved_order_id": "ORD-1002",
+    "completed_at": "2026-04-19T13:54:42.624165+00:00"
+  }
+]
